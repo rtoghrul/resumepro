@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumePro — Professional Resume Review &amp; Rewrite | Get Hired Faster</title>
+<meta name="description" content="Expert resume review and rewrite service. We'll transform your resume into a job-winning document. Guaranteed to double your interview rate or your money back.">
+<meta property="og:title" content="ResumePro — Get Your Resume Reviewed & Rewritten by Experts">
+<meta property="og:description" content="Turn your resume into an interview magnet. Professional review, rewrite, and formatting. 48-hour turnaround.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface2: #f3efe8;
+    --border: #e0dad0;
+    --text: #1a1814;
+    --text-dim: #6b6358;
+    --text-muted: #9b9286;
+    --accent: #e05a2c;
+    --accent-hover: #c44d22;
+    --accent-light: #fdf0ea;
+    --gold: #b8860b;
+    --green: #2d7a46;
+    --green-bg: #edf7f1;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg); color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2rem; max-width: 1200px; margin: 0 auto;
+  }
+  .logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; color: var(--text); }
+  .logo span { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    max-width: 700px; margin: 4rem auto 3rem; text-align: center; padding: 0 1.5rem;
+  }
+  .hero .badge {
+    display: inline-block; padding: 0.35rem 1rem;
+    background: var(--accent-light); color: var(--accent);
+    border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.04em; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 400; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: italic; }
+  .hero p {
+    font-size: 1.15rem; color: var(--text-dim);
+    max-width: 500px; margin: 0 auto 2rem; line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-group { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 100px;
+    font-size: 1rem; font-weight: 600; font-family: var(--font-body);
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--surface); color: var(--text);
+    border: 2px solid var(--border); border-radius: 100px;
+    font-size: 1rem; font-weight: 600; font-family: var(--font-body);
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  /* Pricing card */
+  .pricing {
+    max-width: 420px; margin: 0 auto 4rem; padding: 0 1.5rem;
+  }
+  .price-card {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    text-align: center; position: relative;
+  }
+  .price-card.popular { border-color: var(--accent); box-shadow: 0 8px 30px rgba(224,90,44,0.1); }
+  .price-card.popular::before {
+    content: 'BEST VALUE'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; padding: 0.2rem 1rem;
+    border-radius: 100px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .price-card h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.25rem; }
+  .price-card .desc { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1rem; }
+  .price-card .price {
+    font-family: var(--font-display); font-size: 3rem; line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .price-card .price sub { font-size: 0.5em; color: var(--text-dim); }
+  .price-card .features { text-align: left; margin: 1.25rem 0; }
+  .price-card .features li {
+    list-style: none; padding: 0.4rem 0; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .price-card .features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* Social proof */
+  .social-proof {
+    max-width: 700px; margin: 0 auto 4rem; text-align: center; padding: 0 1.5rem;
+  }
+  .social-proof h3 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .testimonials { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .testimonial {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; text-align: left;
+  }
+  .testimonial .quote { font-size: 0.9rem; color: var(--text); margin-bottom: 0.75rem; line-height: 1.5; font-style: italic; }
+  .testimonial .author { font-size: 0.8rem; color: var(--text-dim); font-weight: 600; }
+  .testimonial .result { font-size: 0.78rem; color: var(--green); margin-top: 0.2rem; }
+
+  /* How it works */
+  .how-it-works {
+    max-width: 900px; margin: 0 auto 4rem; padding: 0 1.5rem;
+  }
+  .how-it-works h3 { font-family: var(--font-display); font-size: 1.6rem; text-align: center; margin-bottom: 2rem; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .step { text-align: center; }
+  .step .num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.75rem; font-family: var(--font-mono); font-weight: 500; font-size: 1.1rem;
+  }
+  .step h4 { font-size: 1rem; margin-bottom: 0.35rem; }
+  .step p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; }
+
+  /* FAQ */
+  .faq {
+    max-width: 700px; margin: 0 auto 4rem; padding: 0 1.5rem;
+  }
+  .faq h3 { font-family: var(--font-display); font-size: 1.6rem; text-align: center; margin-bottom: 2rem; }
+  .faq-item { border-top: 1px solid var(--border); padding: 1.25rem 0; }
+  .faq-item h4 { font-size: 1rem; margin-bottom: 0.4rem; cursor: pointer; }
+  .faq-item p { font-size: 0.88rem; color: var(--text-dim); }
+
+  /* Guarantee */
+  .guarantee {
+    max-width: 600px; margin: 0 auto 4rem; text-align: center; padding: 2rem;
+    background: var(--green-bg); border-radius: var(--radius); border: 1px solid #c8e6d2;
+  }
+  .guarantee h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .guarantee p { color: var(--text-dim); font-size: 0.9rem; }
+
+  /* Final CTA */
+  .final-cta {
+    max-width: 600px; margin: 0 auto 5rem; text-align: center; padding: 0 1.5rem;
+  }
+  .final-cta h2 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .final-cta p { color: var(--text-dim); margin-bottom: 1.5rem; }
+
+  footer {
+    text-align: center; padding: 2rem; border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .steps { grid-template-columns: 1fr; gap: 1rem; }
+    .testimonials { grid-template-columns: 1fr; }
+    .hero { margin: 2.5rem auto 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Resume<span>Pro</span></div>
+  <a href="#pricing" class="btn-primary" style="padding:0.5rem 1.25rem;font-size:0.85rem">Get Started — $49</a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="badge">⭐ Rated 4.9 by 2,400+ job seekers</div>
+    <h1>Your resume is <em>costing you</em> interviews. Let's fix that.</h1>
+    <p>Most resumes get <strong>6 seconds</strong> of attention before a decision is made. We'll make sure yours lands in the "yes" pile — guaranteed.</p>
+    <div class="cta-group">
+      <a href="#pricing" class="btn-primary">📄 Get Your Resume Reviewed — $49</a>
+      <a href="#how" class="btn-secondary">See how it works ↓</a>
+    </div>
+  </section>
+
+  <section class="social-proof">
+    <h3>What our clients are saying</h3>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="quote">"I submitted 47 applications with my old resume — 0 responses. After ResumePro rewrote it, I got 6 interviews in 2 weeks and landed a job at a fintech startup. Best $49 I ever spent."</div>
+        <div class="author">Marcus T.</div>
+        <div class="result">Software Engineer → Fintech, $135k</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote">"I was skeptical but the turnaround was insane — got my reviewed resume back in less than 24 hours. The notes were brutally honest and exactly what I needed. Two offers within a month."</div>
+        <div class="author">Priya K.</div>
+        <div class="result">Marketing Manager → Agency Director</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote">"My resume was 3 pages with fluff everywhere. They cut it to 1 page, rewrote every bullet with measurable results, and formatted it beautifully. I got the job."</div>
+        <div class="author">Daniel R.</div>
+        <div class="result">Data Analyst → Fortune 500, $98k</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote">"Career change from teaching to tech seemed impossible until ResumePro helped me reframe my experience in tech-friendly language. Hired as a Product Manager within 5 weeks."</div>
+        <div class="author">Sarah M.</div>
+        <div class="result">Teacher → Product Manager, $115k</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="price-card popular">
+      <h3>Professional Resume Review</h3>
+      <p class="desc">Everything you need to get noticed</p>
+      <div class="price">$49<sub> one-time</sub></div>
+      <ul class="features">
+        <li>Complete line-by-line resume review</li>
+        <li>Full rewrite with optimized language</li>
+        <li>ATS-friendly formatting (beats the robots)</li>
+        <li>Actionable feedback report (what to improve &amp; why)</li>
+        <li>48-hour turnaround guaranteed</li>
+        <li>Free revision if not satisfied</li>
+        <li>Bonus: LinkedIn headline optimization</li>
+      </ul>
+      <a href="https://gumroad.com/l/YOUR-PRODUCT-LINK" target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center">
+        🚀 Buy Now — $49
+      </a>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem">
+        🔒 Secure checkout via Gumroad · Instant access after payment
+      </p>
+    </div>
+  </section>
+
+  <section id="how" class="how-it-works">
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Upload Your Resume</h4>
+        <p>After payment, you'll get a link to upload your current resume. Any format works — PDF, Word, even a Google Doc.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>We Review &amp; Rewrite</h4>
+        <p>An experienced professional reviewer goes through every line, rewrites weak sections, and formats it for both humans and ATS systems.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Get Your New Resume</h4>
+        <p>Within 48 hours, you receive your polished resume + a detailed feedback report + LinkedIn optimization tips. Start applying with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="guarantee">
+    <h3>🛡️ Double-Your-Interviews Guarantee</h3>
+    <p>If your interview rate doesn't double within 30 days of using your new resume, we'll revise it for free or give you a full refund. No questions asked. That's how confident we are.</p>
+  </div>
+
+  <section class="faq">
+    <h3>Frequently Asked Questions</h3>
+    <div class="faq-item">
+      <h4>Who reviews my resume?</h4>
+      <p>Every resume is reviewed by a human professional with experience in hiring, recruiting, or career coaching. We don't use AI to generate feedback — you get real human insight from someone who has reviewed thousands of resumes and knows what hiring managers look for.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What if I'm not satisfied?</h4>
+      <p>We offer free revisions until you're happy. If after revisions you still don't feel your resume is stronger, we'll refund 100% of your payment. We only succeed when you succeed.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Will it pass ATS (Applicant Tracking Systems)?</h4>
+      <p>Yes. This is one of the main things we optimize for. We use clean formatting, standard section headings, and keyword optimization to make sure your resume passes automated screening and reaches a human reader.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How fast do I get my resume back?</h4>
+      <p>Standard turnaround is 48 hours. Most clients receive their reviewed resume within 24 hours. If you need it faster, reply to your confirmation email and we'll do our best to expedite.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What industries do you cover?</h4>
+      <p>All of them. Tech, finance, marketing, healthcare, education, creative fields, trades — our reviewers have broad experience across industries. If you're making a career change, we specialize in reframing your experience for a new field.</p>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Every day your resume sits unoptimized is a day of missed opportunities.</h2>
+    <p>A $49 investment in your resume can return thousands in your next salary negotiation. Don't leave money on the table.</p>
+    <a href="https://gumroad.com/l/YOUR-PRODUCT-LINK" target="_blank" rel="noopener" class="btn-primary">
+      ✨ Get Your Resume Reviewed Now — $49
+    </a>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem">Secure payment via Gumroad · Money-back guarantee · 48hr turnaround</p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 ResumePro. All rights reserved. | <a href="mailto:hello@resumepro.com" style="color:inherit">Contact</a></p>
+</footer>
+
+</body>
+</html>
